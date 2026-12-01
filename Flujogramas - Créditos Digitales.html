@@ -1,0 +1,2101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INTERCOP — Diseñador de Flujogramas: Créditos Digitales</title>
+  <style>
+    /* ==========================================================================
+       VARIABLES INSTITUCIONALES INTERCOP (100% OFFLINE - SIN DEPENDENCIAS)
+       ========================================================================== */
+    :root {
+      --navy-dark: #0B2545;
+      --navy-mid: #133C68;
+      --sky-primary: #00A8E8;
+      --sky-light: #38BDF8;
+      --bg-page: #F3F6FA;
+      --bg-card: #FFFFFF;
+      --border-subtle: #DCE5F0;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+
+      /* Colores Semánticos */
+      --emerald: #10B981;
+      --emerald-bg: #ECFDF5;
+      --emerald-border: #A7F3D0;
+      --coral: #EF4444;
+      --coral-bg: #FEF2F2;
+      --coral-border: #FECACA;
+      --amber: #F59E0B;
+      --amber-bg: #FFFBEB;
+      --amber-border: #FDE68A;
+      --violet: #7C3AED;
+      --violet-bg: #F5F3FF;
+      --violet-border: #DDD6FE;
+      --cyan-bg: #ECFEFF;
+      --cyan-border: #A5F3FC;
+      --blue-bg: #EFF6FF;
+      --blue-border: #BFDBFE;
+
+      /* Colores de Carriles / Actores */
+      --actor-1: #00A8E8; /* Asociado */
+      --actor-2: #0284C7; /* INTERCOP Digital (AP-AW) */
+      --actor-3: #133C68; /* SCORINT */
+      --actor-4: #7C3AED; /* Seguridad / OTP y Notificaciones */
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(11, 37, 69, 0.08);
+      --shadow-md: 0 4px 14px rgba(11, 37, 69, 0.09);
+      --shadow-lg: 0 12px 28px rgba(11, 37, 69, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       ENCABEZADO INSTITUCIONAL (SOLO TEXTO INTERCOP)
+       ========================================================================== */
+    .app-header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
+      color: #FFFFFF;
+      padding: 18px 24px;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-inner {
+      max-width: 1540px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-block h1 {
+      font-size: 1.65rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      line-height: 1.1;
+      color: #FFFFFF;
+    }
+
+    .brand-block p {
+      font-size: 0.84rem;
+      color: #BAE6FD;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* ==========================================================================
+       BOTONES
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-sky { background: var(--sky-primary); color: #FFFFFF; }
+    .btn-sky:hover { background: #0284C7; }
+
+    .btn-navy { background: var(--navy-mid); color: #FFFFFF; }
+    .btn-navy:hover { background: var(--navy-dark); }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+    .btn-ghost-light:hover { background: rgba(255, 255, 255, 0.22); }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--navy-dark);
+      border-color: var(--border-subtle);
+    }
+    .btn-outline:hover { background: #F8FAFC; border-color: var(--sky-primary); }
+
+    .btn-emerald { background: var(--emerald); color: #FFFFFF; }
+    .btn-emerald:hover { background: #059669; }
+
+    .btn-coral {
+      background: var(--coral-bg);
+      color: var(--coral);
+      border-color: var(--coral-border);
+    }
+    .btn-coral:hover { background: var(--coral); color: #FFFFFF; }
+
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+
+    /* ==========================================================================
+       NAVEGACIÓN POR PESTAÑAS
+       ========================================================================== */
+    .tabs-bar {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0 24px;
+    }
+
+    .tabs-inner {
+      max-width: 1540px;
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      padding: 14px 20px;
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: inherit;
+    }
+
+    .tab-btn:hover { color: var(--navy-dark); background: #F8FAFC; }
+    .tab-btn.active { color: var(--navy-dark); border-bottom-color: var(--sky-primary); }
+
+    .tab-code {
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: #E0F2FE;
+      color: var(--navy-mid);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* ==========================================================================
+       CONTENEDOR PRINCIPAL Y BARRA DE PARÁMETROS
+       ========================================================================== */
+    .main-container {
+      max-width: 1540px;
+      margin: 0 auto;
+      padding: 18px 24px 48px;
+    }
+
+    .meta-banner {
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      border-left: 5px solid var(--navy-mid);
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--navy-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .meta-tag {
+      background: #F1F5F9;
+      color: var(--navy-mid);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.75rem;
+    }
+
+    .params-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .param-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-top: 3px solid var(--sky-primary);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .param-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .param-value {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-top: 3px;
+    }
+
+    /* ==========================================================================
+       BARRA DE HERRAMIENTAS: RECORRIDO, FILTROS Y BÚSQUEDA
+       ========================================================================== */
+    .toolbar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .walkthrough-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-indicator {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      background: var(--blue-bg);
+      border: 1px solid var(--blue-border);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      max-width: 340px;
+      min-width: 220px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 7px 12px;
+      font-size: 0.83rem;
+      border: 1px solid #CBD5E1;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--sky-primary);
+      box-shadow: 0 0 0 3px rgba(0, 168, 232, 0.14);
+    }
+
+    .actor-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: #F8FAFC;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .filter-chip:hover { border-color: var(--sky-primary); color: var(--navy-dark); }
+    .filter-chip.active {
+      background: var(--navy-dark);
+      color: #FFFFFF;
+      border-color: var(--navy-dark);
+    }
+
+    .lane-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       WORKSPACE DIVIDIDO (FLUJOGRAMA + INSPECTOR/EDITOR)
+       ========================================================================== */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(350px, 0.95fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .flow-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .flow-list {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Nodos del Flujograma */
+    .flow-node {
+      width: 100%;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-subtle);
+      border-left-width: 6px;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .flow-node:hover {
+      border-color: var(--sky-primary);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+    }
+
+    .flow-node.selected {
+      border-color: var(--sky-primary);
+      box-shadow: 0 0 0 3px rgba(0, 168, 232, 0.24), var(--shadow-md);
+      background: #FAFDFF;
+    }
+
+    .flow-node.dimmed { opacity: 0.38; }
+
+    /* Codificación por Tipo de Nodo */
+    .node-type-inicio {
+      border-radius: 22px;
+      border-color: var(--sky-primary);
+      border-left-color: var(--sky-primary);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F0F9FF 100%);
+    }
+    .node-type-validacion {
+      border-left-color: var(--amber);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF5 100%);
+    }
+    .node-type-decision {
+      border-color: var(--amber);
+      border-left-color: var(--amber);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFFBEB 100%);
+    }
+    .node-type-calculo {
+      border-left-color: #0284C7;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F0F9FF 100%);
+    }
+    .node-type-proceso {
+      border-left-color: var(--navy-mid);
+    }
+    .node-type-seguridad {
+      border-color: var(--violet);
+      border-left-color: var(--violet);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F5F3FF 100%);
+    }
+    .node-type-aprobacion {
+      border-color: var(--emerald);
+      border-left-color: var(--emerald);
+      background: linear-gradient(180deg, #FFFFFF 0%, #ECFDF5 100%);
+    }
+    .node-type-post {
+      border-color: var(--violet);
+      border-left-color: var(--violet);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAF5FF 100%);
+    }
+
+    .node-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .node-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .step-badge {
+      background: var(--navy-dark);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .type-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.03em;
+    }
+
+    .type-badge.inicio { background: #E0F2FE; color: #0369A1; }
+    .type-badge.validacion { background: var(--amber-bg); color: #B45309; border: 1px solid var(--amber-border); }
+    .type-badge.decision { background: #FEF3C7; color: #92400E; border: 1px solid var(--amber); }
+    .type-badge.calculo { background: var(--cyan-bg); color: #0E7490; border: 1px solid var(--cyan-border); }
+    .type-badge.proceso { background: #F1F5F9; color: #334155; }
+    .type-badge.seguridad { background: var(--violet-bg); color: #5B21B6; border: 1px solid var(--violet-border); }
+    .type-badge.aprobacion { background: var(--emerald-bg); color: #065F46; border: 1px solid var(--emerald-border); }
+    .type-badge.post { background: var(--violet-bg); color: #6D28D9; border: 1px solid var(--violet-border); }
+
+    .actor-tag {
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      color: #FFFFFF;
+    }
+    .actor-bg-1 { background: var(--actor-1); }
+    .actor-bg-2 { background: var(--actor-2); }
+    .actor-bg-3 { background: var(--actor-3); }
+    .actor-bg-4 { background: var(--actor-4); }
+
+    .node-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .diamond-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 21px;
+      height: 21px;
+      background: var(--amber);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 900;
+      transform: rotate(45deg);
+      border-radius: 4px;
+      flex-shrink: 0;
+      margin-right: 3px;
+    }
+    .diamond-icon span { transform: rotate(-45deg); }
+
+    .node-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .node-conditions {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      margin-bottom: 8px;
+    }
+
+    .node-conditions ul {
+      padding-left: 18px;
+      font-size: 0.81rem;
+      color: #334155;
+    }
+
+    .node-conditions li { margin-bottom: 3px; }
+
+    .formula-box {
+      background: #F0F9FF;
+      border: 1px solid #BAE6FD;
+      color: var(--navy-mid);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .reject-box {
+      background: var(--coral-bg);
+      border: 1px solid var(--coral-border);
+      color: #991B1B;
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    .system-msg-box {
+      margin-top: 6px;
+      background: #FEF3C7;
+      border: 1px dashed #D97706;
+      color: #92400E;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+    }
+
+    /* Conectores */
+    .flow-connector {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 26px;
+      justify-content: center;
+    }
+    .connector-line { width: 2px; height: 16px; background: #94A3B8; }
+    .connector-arrow {
+      width: 0; height: 0;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 8px solid #64748B;
+    }
+
+    /* ==========================================================================
+       PANEL LATERAL INSPECTOR & EDITOR EN TIEMPO REAL
+       ========================================================================== */
+    .inspector-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 94px;
+      max-height: calc(100vh - 114px);
+      overflow-y: auto;
+    }
+
+    .inspector-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .inspector-header h2 {
+      font-size: 1rem;
+      color: var(--navy-dark);
+      font-weight: 800;
+    }
+
+    .form-group { margin-bottom: 11px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .form-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--navy-mid);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+      border: 1px solid #CBD5E1;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      color: var(--text-main);
+      background: #FFFFFF;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--sky-primary);
+      box-shadow: 0 0 0 3px rgba(0, 168, 232, 0.14);
+    }
+
+    .form-textarea { resize: vertical; min-height: 64px; }
+
+    .inspector-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* ==========================================================================
+       MATRIZ COMPARATIVA (PESTAÑA 3)
+       ========================================================================== */
+    .matrix-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .matrix-header {
+      background: var(--navy-dark);
+      color: #FFFFFF;
+      padding: 16px 20px;
+    }
+
+    .matrix-header h2 { font-size: 1.1rem; font-weight: 800; }
+    .matrix-header p { font-size: 0.83rem; color: #BAE6FD; margin-top: 2px; }
+
+    .table-wrap { overflow-x: auto; }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    .matrix-table th, .matrix-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .matrix-table thead th {
+      background: #F1F5F9;
+      color: var(--navy-dark);
+      font-weight: 800;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .matrix-table tbody tr:hover { background: #F8FAFC; }
+
+    .matrix-cat {
+      font-weight: 700;
+      color: var(--navy-mid);
+      width: 22%;
+      background: #FAFCFF;
+    }
+
+    /* ==========================================================================
+       MODALES Y TOASTS
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 37, 69, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      background: var(--navy-dark);
+      color: #FFFFFF;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h3 { font-size: 1rem; font-weight: 700; }
+    .modal-body { padding: 18px 20px; overflow-y: auto; }
+
+    .modal-footer {
+      padding: 12px 20px;
+      background: #F8FAFC;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .mermaid-switcher {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .guide-box {
+      background: var(--blue-bg);
+      border: 1px solid var(--blue-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.81rem;
+      color: var(--navy-dark);
+      margin-bottom: 12px;
+    }
+
+    .code-preview {
+      width: 100%;
+      min-height: 300px;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.8rem;
+      background: #0F172A;
+      color: #E2E8F0;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      border: none;
+      resize: vertical;
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast {
+      background: var(--navy-dark);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      border-left: 4px solid var(--sky-primary);
+    }
+
+    .toast.success { border-left-color: var(--emerald); }
+    .toast.error { border-left-color: var(--coral); }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 1024px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+      .inspector-panel { position: static; max-height: none; }
+    }
+
+    @media (max-width: 640px) {
+      .app-header { padding: 14px 16px; }
+      .main-container { padding: 14px 14px 40px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    /* ==========================================================================
+       IMPRESIÓN / PDF (@media print)
+       ========================================================================== */
+    @media print {
+      body { background: #FFFFFF; }
+      .app-header {
+        position: static;
+        background: #0B2545 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .header-actions, .tabs-bar, .toolbar-card, .inspector-panel, .modal-backdrop, .toast-container {
+        display: none !important;
+      }
+      .workspace-grid { display: block; }
+      .flow-panel { border: none; box-shadow: none; padding: 0; }
+      .flow-node { break-inside: avoid; page-break-inside: avoid; box-shadow: none; }
+      .main-container { padding: 10px 0; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ENCABEZADO INSTITUCIONAL (SOLO TEXTO INTERCOP) -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <h1>INTERCOP</h1>
+        <p>INTERCOP Digital (AP-AW) — Diseñador de Flujogramas: Créditos Digitales</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-sky" onclick="openMermaidModal()">Esquema Lucidchart (Mermaid)</button>
+        <button class="btn btn-ghost-light" onclick="exportJSON()">Exportar JSON</button>
+        <button class="btn btn-ghost-light" onclick="triggerImportJSON()">Importar JSON</button>
+        <input type="file" id="jsonFileInput" accept=".json" class="hidden" onchange="handleImportJSON(event)" />
+        <button class="btn btn-ghost-light" onclick="confirmRestore()">Restaurar Original</button>
+        <button class="btn btn-ghost-light" onclick="window.print()">Imprimir / Guardar PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVEGACIÓN DE 3 PESTAÑAS -->
+  <nav class="tabs-bar">
+    <div class="tabs-inner">
+      <button class="tab-btn active" id="tab-rapicredito" onclick="switchTab('rapicredito')">
+        1. Rapicrédito Digital <span class="tab-code">HU-RAP-CRE-D001-AP-AW</span>
+      </button>
+      <button class="tab-btn" id="tab-b2b" onclick="switchTab('b2b')">
+        2. Back to Back Digital <span class="tab-code">HU-CRE-B2B-D002-AP-AW</span>
+      </button>
+      <button class="tab-btn" id="tab-matriz" onclick="switchTab('matriz')">
+        3. Matriz Comparativa y Reglas
+      </button>
+    </div>
+  </nav>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="main-container">
+
+    <!-- VISTA DE FLUJOGRAMA (PESTAÑAS 1 Y 2) -->
+    <section id="flowchartView">
+      <div id="metaBanner" class="meta-banner"></div>
+      <div id="paramsBar" class="params-grid"></div>
+
+      <!-- Barra de Recorrido, Búsqueda y Filtros por Actor -->
+      <div class="toolbar-card">
+        <div class="toolbar-row">
+          <div class="walkthrough-controls">
+            <button class="btn btn-outline btn-sm" onclick="prevStep()">◀ Anterior</button>
+            <span class="step-indicator" id="stepIndicator">Paso 1 de 10</span>
+            <button class="btn btn-outline btn-sm" onclick="nextStep()">Siguiente ▶</button>
+            <button class="btn btn-outline btn-sm" id="btnToggleFocus" onclick="toggleFocusMode()">Enfocar Activo</button>
+            <button class="btn btn-emerald btn-sm" onclick="addNewStep()">+ Agregar Paso</button>
+          </div>
+          <div class="search-box">
+            <input type="text" id="searchInput" class="search-input" placeholder="Buscar paso, regla, fórmula o mensaje..." oninput="handleSearch(this.value)" />
+            <button class="btn btn-outline btn-sm" onclick="clearFilters()">Limpiar</button>
+          </div>
+        </div>
+        <div class="toolbar-row">
+          <div class="actor-filters" id="actorFilters">
+            <button class="filter-chip active" data-actor="all" onclick="setActorFilter('all')">Todos los Actores</button>
+            <button class="filter-chip" data-actor="Asociado" onclick="setActorFilter('Asociado')"><span class="lane-dot" style="background:var(--actor-1)"></span>Asociado</button>
+            <button class="filter-chip" data-actor="INTERCOP Digital (AP-AW)" onclick="setActorFilter('INTERCOP Digital (AP-AW)')"><span class="lane-dot" style="background:var(--actor-2)"></span>INTERCOP Digital (AP-AW)</button>
+            <button class="filter-chip" data-actor="SCORINT" onclick="setActorFilter('SCORINT')"><span class="lane-dot" style="background:var(--actor-3)"></span>SCORINT</button>
+            <button class="filter-chip" data-actor="Seguridad / OTP y Notificaciones" onclick="setActorFilter('Seguridad / OTP y Notificaciones')"><span class="lane-dot" style="background:var(--actor-4)"></span>Seguridad / OTP y Notificaciones</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Workspace: Flujograma + Panel Inspector Lateral Editable -->
+      <div class="workspace-grid">
+        <div class="flow-panel">
+          <div id="flowContainer" class="flow-list"></div>
+        </div>
+
+        <aside class="inspector-panel">
+          <div class="inspector-header">
+            <h2>Inspector & Editor en Tiempo Real</h2>
+            <span class="step-badge" id="editorStepBadge">Paso 1</span>
+          </div>
+
+          <form id="nodeEditorForm" onsubmit="saveNodeEdits(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="editCode">N.º de Paso</label>
+                <input class="form-input" id="editCode" type="text" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="editType">Tipo de Nodo</label>
+                <select class="form-select" id="editType">
+                  <option value="inicio">Inicio</option>
+                  <option value="validacion">Validación</option>
+                  <option value="decision">Decisión</option>
+                  <option value="calculo">Cálculo</option>
+                  <option value="proceso">Proceso</option>
+                  <option value="seguridad">Seguridad / OTP</option>
+                  <option value="aprobacion">Aprobación / Desembolso</option>
+                  <option value="post">Post-Desembolso</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="editTitle">Título del Paso</label>
+              <input class="form-input" id="editTitle" type="text" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="editActor">Actor / Carril</label>
+              <select class="form-select" id="editActor">
+                <option value="Asociado">Asociado</option>
+                <option value="INTERCOP Digital (AP-AW)">INTERCOP Digital (AP-AW)</option>
+                <option value="SCORINT">SCORINT</option>
+                <option value="Seguridad / OTP y Notificaciones">Seguridad / OTP y Notificaciones</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="editDesc">Descripción</label>
+              <textarea class="form-textarea" id="editDesc"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="editConditions">Reglas / Condiciones (una por línea)</label>
+              <textarea class="form-textarea" id="editConditions" style="min-height:92px"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="editLimits">Límites / Fórmulas</label>
+              <input class="form-input" id="editLimits" type="text" placeholder="Ej: min(Capital Pagado, Q75,000.00), múltiplos de Q500.00" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="editReject">Rama de Rechazo / Alterna</label>
+              <input class="form-input" id="editReject" type="text" placeholder="Ej: Bloqueo digital y redirección a agencia" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="editMessage">Mensajes Exactos del Sistema</label>
+              <textarea class="form-textarea" id="editMessage" style="min-height:54px" placeholder="Texto exacto desplegado en INTERCOP Digital (AP-AW)..."></textarea>
+            </div>
+
+            <div class="inspector-actions">
+              <button type="submit" class="btn btn-navy">Guardar Cambios</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="moveStep(-1)">▲ Subir</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="moveStep(1)">▼ Bajar</button>
+              <button type="button" class="btn btn-coral btn-sm" onclick="confirmDeleteStep()">Eliminar</button>
+            </div>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VISTA 3: MATRIZ COMPARATIVA Y REGLAS -->
+    <section id="matrixView" class="hidden">
+      <div class="matrix-card">
+        <div class="matrix-header">
+          <h2>Matriz Comparativa y Reglas de Negocio — Cooperativa INTERCOP, R.L.</h2>
+          <p>Tren: INTERCOP Digital (AP-AW) | Motor Transaccional: SCORINT | Múltiplos: Q500.00 en Q500.00</p>
+        </div>
+        <div class="table-wrap">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Criterio / Regla</th>
+                <th>1. Rapicrédito Digital</th>
+                <th>2. Back to Back Digital</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="matrix-cat">ID Historia y Tren</td>
+                <td><strong>HU-RAP-CRE-D001-AP-AW</strong> | IP-03 / Iteración 2 | 13 Puntos | Prioridad Alta | Tren: <strong>INTERCOP Digital (AP-AW)</strong></td>
+                <td><strong>HU-CRE-B2B-D002-AP-AW</strong> | IP-03 / Iteración 2 | 13 Puntos | Prioridad Alta | Tren: <strong>INTERCOP Digital (AP-AW)</strong></td>
+              </tr>
+              <tr>
+                <td class="matrix-cat">Analista y Agencia</td>
+                <td><strong>Analista:</strong> Asesor del crédito de referencia.<br><strong>Agencia:</strong> Agencia donde se originó el registro del asociado.</td>
+                <td><strong>Analista:</strong> "Digital AP" o "Digital AW" según origen.<br><strong>Agencia:</strong> Agencia donde se originó el ahorro / registro del asociado.</td>
+              </tr>
+              <tr>
+                <td class="matrix-cat">Requisitos de Elegibilidad</td>
+                <td>• Actualización de datos vigente últimos 365 días (desde 01/07/2025).<br>• DPI activo/no vencido en SCORINT y asociado firma en su DPI.<br>• Sin mora en créditos vigentes y máximo 1 Rapicrédito vigente.<br>• Exclusivo Deudor <strong>Tipo A</strong> (excluye B, C, D, E y sin historial); atrasos ≤ 10 días.<br>• Historial: (1) 1 vigente + 1 cancelado, (2) 1 cancelado, o (3) 1 activo &gt; 18 meses sin mora. Referencia NO "Agrícola".<br>• Nace únicamente como <strong>Crédito Nuevo</strong>.</td>
+                <td>• Antigüedad ≥ 3 meses de apertura (fecha de registro).<br>• Actualización de datos vigente últimos 365 días.<br>• DPI activo (no vencido según SCORINT).<br>• Filtro IVE/Cumplimiento: NO PEP, NO CPE y sin ingresos de Ganadería, Forestales, Compra Venta de Inmuebles o Vehículos.<br>• Titularidad principal exclusiva (sin terceros, colectivas, menores ni compartidas sin autorización del Comité de Créditos).</td>
+              </tr>
+              <tr>
+                <td class="matrix-cat">Cuentas Garantía / Desembolso</td>
+                <td><strong>Garantía:</strong> Sin fiadores ni garantías adicionales (<code>Fiadores = No Aplica</code>, mapeo automático en SCORINT).<br><strong>Desembolso:</strong> 100% neto solo a cuenta propia de disponibilidad en INTERCOP: <strong>(05) Corriente</strong> o <strong>(07) Mujer Cooperativista</strong> (prohibido terceros).</td>
+                <td><strong>Garantía:</strong> Pignoración automática en SCORINT de cuentas propias: <strong>(03) CDP</strong>, <strong>(04) Cuenta Promesa</strong> y <strong>(10) Cuenta Jubilación</strong>. Sin fiadores.<br><strong>Desembolso:</strong> 100% neto a cuenta destino.</td>
+              </tr>
+              <tr>
+                <td class="matrix-cat">Montos y Múltiplos (Q500.00)</td>
+                <td><strong>Q1,000.00 a Q75,000.00</strong>.<br>Fórmula: <code>min(Capital Pagado crédito referencia, Q75,000.00)</code>.<br>Múltiplos de <strong>Q500.00 en Q500.00</strong> redondeado al Q500.00 inmediato anterior.</td>
+                <td><strong>Q1,000.00 a Q500,000.00</strong>.<br>Fórmula: <code>min(Saldo * 0.90, Q500,000.00)</code> (barra de progreso 90%).<br>Múltiplos de <strong>Q500.00 en Q500.00</strong> redondeado al Q500.00 inmediato anterior.</td>
+              </tr>
+              <tr>
+                <td class="matrix-cat">Tasa de Interés</td>
+                <td><strong>36.00% anual fija</strong> sobre saldos (no modificable).</td>
+                <td><code>min(max(Tasa Pasiva + 3.00%, 11.00%), 14.00%)</code> anual (mantiene estructura fraccionada).</td>
+              </tr>
+              <tr>
+                <td class="matrix-cat">Plazos Permitidos</td>
+                <td><strong>1, 2, 3, 4, 5 o 6 meses</strong> (no negociables).</td>
+                <td><strong>6, 12, 18, 24, 36, 48 y 60 meses</strong>:<br>• ≤ Q50,000.00 → máx. 24 meses<br>• ≤ Q100,000.00 → máx. 48 meses<br>• &gt; Q100,000.00 → máx. 60 meses</td>
+              </tr>
+              <tr>
+                <td class="matrix-cat">Modalidad de Cuota y Gastos</td>
+                <td>Elegible: <strong>Decreciente</strong> ("Pagos Mensuales") o <strong>Creciente</strong> ("Al Vencimiento").<br>Destino: catálogo SCORINT. <strong>Gastos/Descuentos: Q0.00</strong>.</td>
+                <td>Estándar: <strong>Creciente / Al Vencimiento</strong> (pagos mensuales).<br>Destino: catálogo SCORINT. <strong>Gastos/Descuentos: Q0.00</strong>.</td>
+              </tr>
+              <tr>
+                <td class="matrix-cat">Formalización Legal</td>
+                <td>"Reconocimiento de Deuda Digital" + MFA / Token OTP (SMS/Correo) + PDF firmado con hash de seguridad, fecha, hora, CUI e IP.</td>
+                <td>Minuta electrónica "Reconocimiento de Deuda Digital" con cláusula de pignoración (basada en RDF) + Token OTP / 2FA + PDF al correo.</td>
+              </tr>
+              <tr>
+                <td class="matrix-cat">Post-Desembolso</td>
+                <td>Envío automático del PDF al correo registrado, notificación por correo y SMS, y registro inmediato en reportes de SCORINT (desembolsos, reporte integral y otros).</td>
+                <td>• Alertas preventivas 15 y 8 días antes del vencimiento (Correo y Notificaciones Nativas de INTERCOP Digital (AP-AW)).<br>• Cierre de mes con saldo atrasado: cancelación automática contra cuenta pignorada sin declaración judicial.<br>• Al saldo = Q0.00: SCORINT levanta inmediatamente la pignoración.</td>
+              </tr>
+              <tr>
+                <td class="matrix-cat">Mensajes Exactos del Sistema</td>
+                <td>
+                  • 2 vigentes: <em>"Actualmente cuenta con dos Rapicréditos, debe cancelar uno para solicitar otro"</em><br>
+                  • &gt; Q75,000.00: <em>"Monto supera límite, solicítelo en una agencia"</em><br>
+                  • &gt; Capital Pagado: <em>"Monto máximo permitido: QXX,XXX.00"</em>
+                </td>
+                <td>
+                  • Restricción IVE/riesgo: <em>"Estimado asociado, no puede solicitar un préstamos digital, favor de acercarse a una agencia"</em><br>
+                  • Cuenta pignorada: <em>"Cuenta pignorada por el préstamo 00-000000, ver estado"</em><br>
+                  • 15 días: <em>"Estimado asociado, su préstamo vence el día 15/09/2026, evite pagar mora"</em><br>
+                  • 8 días: <em>"Estimado asociado, le recordamos que su préstamo vence el día 15/09/2026, evite pagar mora"</em><br>
+                  • Cancelación automática: <em>"Estimado asociado, su crédito ha sido cancelado automáticamente contra la cuenta número 00-000000-00 en garantía"</em>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL GENERADOR DE ESQUEMA PARA LUCIDCHART (MERMAID) -->
+  <div class="modal-backdrop" id="mermaidModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Generador de Esquema para Lucidchart (Mermaid flowchart TD)</h3>
+        <button class="btn btn-ghost-light btn-sm" onclick="closeModal('mermaidModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="mermaid-switcher">
+          <button class="btn btn-sm btn-navy" id="btnMermaidRapi" onclick="switchMermaidProduct('rapicredito')">1. Rapicrédito Digital</button>
+          <button class="btn btn-sm btn-outline" id="btnMermaidB2B" onclick="switchMermaidProduct('b2b')">2. Back to Back Digital</button>
+        </div>
+        <div class="guide-box">
+          <strong>Cómo importarlo en Lucidchart (paso a paso):</strong><br>
+          1. Abre tu documento en Lucidchart y selecciona <strong>Insertar → Diagrama como código → Mermaid</strong>.<br>
+          2. Pega el código generado abajo (o importa el archivo <code>.mmd</code> descargado) y presiona <strong>Generar</strong>.
+        </div>
+        <textarea id="mermaidOutput" class="code-preview" readonly></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('mermaidModal')">Cerrar</button>
+        <button class="btn btn-emerald" onclick="downloadMermaidFile()">Descargar archivo .mmd</button>
+        <button class="btn btn-sky" onclick="copyMermaidCode()">Copiar Código Mermaid</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE CONFIRMACIÓN PERSONALIZADO -->
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal-box" style="max-width:440px;">
+      <div class="modal-header">
+        <h3 id="confirmTitle">Confirmar Acción</h3>
+        <button class="btn btn-ghost-light btn-sm" onclick="closeModal('confirmModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" style="font-size:0.9rem; color:var(--text-main);"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('confirmModal')">Cancelar</button>
+        <button class="btn btn-coral" id="confirmBtnAction">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOASTS -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    /* ==========================================================================
+       METADATOS Y DATOS OFICIALES DE LOS FLUJOS (INTERCOP DIGITAL / SCORINT)
+       ========================================================================== */
+    const PRODUCT_META = {
+      rapicredito: {
+        title: "Rapicrédito Digital",
+        tags: ["HU-RAP-CRE-D001-AP-AW", "IP-03 / Iteración 2", "13 Puntos", "Prioridad Alta", "Tren: INTERCOP Digital (AP-AW)"]
+      },
+      b2b: {
+        title: "Back to Back Digital",
+        tags: ["HU-CRE-B2B-D002-AP-AW", "IP-03 / Iteración 2", "13 Puntos", "Prioridad Alta", "Tren: INTERCOP Digital (AP-AW)"]
+      }
+    };
+
+    const PRODUCT_PARAMS = {
+      rapicredito: [
+        { label: "Monto y Múltiplos", value: "Q1,000.00 a Q75,000.00 (múltiplos Q500.00)" },
+        { label: "Tasa de Interés", value: "36.00% anual fija sobre saldos" },
+        { label: "Plazo", value: "1, 2, 3, 4, 5 o 6 meses (no negociables)" },
+        { label: "Modalidad Cuota", value: "Decreciente o Creciente (Al Vencimiento)" },
+        { label: "Gastos / Garantía", value: "Q0.00 | Sin fiadores ni garantías" },
+        { label: "Asesor / Agencia", value: "Asesor de referencia | Agencia de registro" }
+      ],
+      b2b: [
+        { label: "Monto y Múltiplos", value: "Q1,000.00 a Q500,000.00 (90% saldo, Q500.00)" },
+        { label: "Tasa Activa", value: "Tasa Pasiva + 3.00% (banda 11.00% - 14.00%)" },
+        { label: "Plazo Escalonado", value: "6 a 60 meses (≤Q50k:24m | ≤Q100k:48m | >Q100k:60m)" },
+        { label: "Modalidad Cuota", value: "Creciente / Al Vencimiento (pagos mensuales)" },
+        { label: "Gastos / Garantía", value: "Q0.00 | Pignoración auto (03, 04, 10) SCORINT" },
+        { label: "Analista / Agencia", value: "Digital AP o Digital AW | Agencia de ahorro/registro" }
+      ]
+    };
+
+    const DEFAULT_FLOWS = {
+      rapicredito: [
+        {
+          id: "rap-1",
+          code: "Paso 1",
+          type: "inicio",
+          actor: "Asociado",
+          title: "Ingreso y Autenticación en INTERCOP Digital (AP-AW)",
+          desc: "El Asociado ingresa autenticado a INTERCOP Digital (AP-AW) con disponibilidad 24/7 y selecciona el módulo de Créditos Digitales / Rapicrédito Digital.",
+          conditions: [
+            "Servicio disponible 24/7 en INTERCOP Digital (AP-AW).",
+            "Acceso al módulo de Créditos Digitales / Rapicrédito Digital."
+          ],
+          limits: "Disponibilidad continua 24/7",
+          reject: "",
+          message: ""
+        },
+        {
+          id: "rap-2",
+          code: "Paso 2",
+          type: "validacion",
+          actor: "SCORINT",
+          title: "Verificación de Perfil, Vigencia de Datos y DPI",
+          desc: "SCORINT valida automáticamente la actualización de datos, vigencia del DPI y firma registrada del asociado.",
+          conditions: [
+            "Actualización de datos vigente en los últimos 365 días (desde 01/07/2025).",
+            "DPI activo / no vencido en SCORINT.",
+            "Asociado firma en su DPI (si no firma, se oculta/inhabilita la opción)."
+          ],
+          limits: "Vigencia de datos ≤ 365 días",
+          reject: "Rechazo / bloqueo indicando regularizar en agencia (o se oculta/inhabilita la opción).",
+          message: ""
+        },
+        {
+          id: "rap-3",
+          code: "Paso 3",
+          type: "decision",
+          actor: "SCORINT",
+          title: "Validación de Rapicréditos Vigentes y Mora Actual",
+          desc: "Consulta en SCORINT el estado de mora y la cantidad de Rapicréditos vigentes del asociado.",
+          conditions: [
+            "No debe tener mora en créditos vigentes.",
+            "No debe tener más de 1 Rapicrédito vigente."
+          ],
+          limits: "Máximo 1 Rapicrédito vigente y 0 días de mora actual",
+          reject: "Si tiene 2 Rapicréditos vigentes o mora → Bloqueo automático.",
+          message: "Actualmente cuenta con dos Rapicréditos, debe cancelar uno para solicitar otro"
+        },
+        {
+          id: "rap-4",
+          code: "Paso 4",
+          type: "decision",
+          actor: "SCORINT",
+          title: "Filtro de Buró Interno (Deudor Tipo A e Historial)",
+          desc: "SCORINT evalúa la categoría de deudor, puntualidad histórica y tipo de crédito de referencia.",
+          conditions: [
+            "Exclusivo Deudor 'Tipo A' (excluye categorías B, C, D, E y sin historial).",
+            "Máximo de atrasos ≤ 10 días en todas las cuotas de créditos vigentes o cancelados.",
+            "Califica con: (1) 1 crédito vigente + 1 cancelado, (2) 1 crédito cancelado, o (3) 1 crédito activo con > 18 meses pagados sin mora.",
+            "Crédito de referencia NO puede ser 'Agrícola'.",
+            "Nace únicamente como 'Crédito Nuevo' (no reestructuración, novación ni ampliación)."
+          ],
+          limits: "Deudor Tipo A | Atrasos ≤ 10 días",
+          reject: "Si no cumple → Se oculta opción en INTERCOP Digital.",
+          message: ""
+        },
+        {
+          id: "rap-5",
+          code: "Paso 5",
+          type: "calculo",
+          actor: "SCORINT",
+          title: "Cálculo de Cupo Preaprobado (Capital Pagado)",
+          desc: "SCORINT calcula el cupo disponible según el capital pagado del crédito de referencia en múltiplos de Q500.00.",
+          conditions: [
+            "Mínimo Q1,000.00 (si Capital Pagado < Q1,000.00 no habilita).",
+            "Múltiplos de Q500.00 en Q500.00 redondeado al Q500.00 inmediato anterior."
+          ],
+          limits: "Monto Máximo = min(Capital Pagado crédito referencia, Q75,000.00) | Múltiplos Q500.00",
+          reject: "Si supera Q75,000.00 o supera capital pagado → Alerta y bloqueo de excedente.",
+          message: "Si > Q75,000.00: 'Monto supera límite, solicítelo en una agencia' | Si > capital pagado: 'Monto máximo permitido: QXX,XXX.00'"
+        },
+        {
+          id: "rap-6",
+          code: "Paso 6",
+          type: "proceso",
+          actor: "INTERCOP Digital (AP-AW)",
+          title: "Configuración y Simulación de Cuotas",
+          desc: "El Asociado configura monto, plazo, modalidad de cuota y destino en INTERCOP Digital (AP-AW) con tabla de amortización inmediata.",
+          conditions: [
+            "Monto: Q1,000.00 a cupo máximo en múltiplos de Q500.00 en Q500.00.",
+            "Plazo: 1 a 6 meses no negociables (1, 2, 3, 4, 5, 6).",
+            "Modalidad de cuota elegible: Decreciente ('Pagos Mensuales') o Creciente ('Al Vencimiento').",
+            "Destino del catálogo SCORINT. Muestra tabla de amortización inmediata."
+          ],
+          limits: "Tasa fija no modificable: 36.00% anual sobre saldos | Gastos/Descuentos: Q0.00",
+          reject: "",
+          message: ""
+        },
+        {
+          id: "rap-7",
+          code: "Paso 7",
+          type: "proceso",
+          actor: "SCORINT",
+          title: "Mapeo Automático de Garantía, Asesor y Agencia",
+          desc: "SCORINT asigna automáticamente los parámetros de garantía, asesor y agencia de origen.",
+          conditions: [
+            "Sin fiadores ni garantías adicionales (Fiadores = No Aplica, mapeo automático en SCORINT).",
+            "Asesor asignado: Asesor del crédito de referencia.",
+            "Agencia asignada: Agencia donde se originó el registro del asociado."
+          ],
+          limits: "Fiadores = No Aplica",
+          reject: "",
+          message: ""
+        },
+        {
+          id: "rap-8",
+          code: "Paso 8",
+          type: "seguridad",
+          actor: "Seguridad / OTP y Notificaciones",
+          title: "Formalización: Reconocimiento de Deuda Digital y Firma Electrónica (OTP)",
+          desc: "El Asociado lee y acepta el contrato de 'Reconocimiento de Deuda Digital' y confirma mediante doble factor.",
+          conditions: [
+            "Lectura y aceptación del contrato de 'Reconocimiento de Deuda Digital'.",
+            "Confirmación con doble factor (MFA / Token OTP enviado a SMS/Correo registrado).",
+            "Genera contrato PDF firmado electrónicamente con hash de seguridad, fecha, hora, CUI e IP."
+          ],
+          limits: "Autenticación MFA / Token OTP obligatorio",
+          reject: "Si OTP es inválido o expira → No procede el desembolso.",
+          message: ""
+        },
+        {
+          id: "rap-9",
+          code: "Paso 9",
+          type: "aprobacion",
+          actor: "SCORINT",
+          title: "Desembolso Inmediato 100% Neto",
+          desc: "SCORINT acredita automáticamente 24/7 el 100% del monto solicitado sin descuentos.",
+          conditions: [
+            "Acreditación automática 24/7 del 100% del monto solicitado (Q0.00 descuentos).",
+            "Únicamente a cuenta propia de ahorro de disponibilidad en INTERCOP: (05) Corriente o (07) Mujer Cooperativista.",
+            "Prohibido desembolsar a cuentas de terceros."
+          ],
+          limits: "Desembolso 100% neto | Cuentas (05) o (07) propias",
+          reject: "",
+          message: ""
+        },
+        {
+          id: "rap-10",
+          code: "Paso 10",
+          type: "post",
+          actor: "INTERCOP Digital (AP-AW)",
+          title: "Notificación, Envío de Contrato y Reportería",
+          desc: "Envío automático del contrato digital, notificaciones al asociado y registro inmediato en SCORINT.",
+          conditions: [
+            "Envío automático del PDF 'Reconocimiento de Deuda Digital' al correo registrado.",
+            "Notificación inmediata por correo y SMS.",
+            "Registro inmediato en reportes de SCORINT (desembolsos, reporte integral y otros)."
+          ],
+          limits: "Trazabilidad completa en SCORINT",
+          reject: "",
+          message: ""
+        }
+      ],
+      b2b: [
+        {
+          id: "b2b-1",
+          code: "Paso 1",
+          type: "inicio",
+          actor: "Asociado",
+          title: "Ingreso y Selección de Crédito Back to Back en INTERCOP Digital (AP-AW)",
+          desc: "El Asociado ingresa autenticado en INTERCOP Digital (AP-AW) y selecciona la opción de Crédito Back to Back Digital.",
+          conditions: [
+            "Acceso autenticado 24/7 en INTERCOP Digital (AP-AW).",
+            "Selección del producto Crédito Back to Back Digital."
+          ],
+          limits: "Disponibilidad 24/7",
+          reject: "",
+          message: ""
+        },
+        {
+          id: "b2b-2",
+          code: "Paso 2",
+          type: "validacion",
+          actor: "SCORINT",
+          title: "Validación de Antigüedad, Actualización de Datos y DPI",
+          desc: "SCORINT verifica los requisitos básicos de antigüedad y vigencia documental del asociado.",
+          conditions: [
+            "Antigüedad ≥ 3 meses de apertura (fecha de registro).",
+            "Actualización de Datos vigente en los últimos 365 días.",
+            "DPI activo (no vencido según SCORINT)."
+          ],
+          limits: "Antigüedad ≥ 3 meses | Datos ≤ 365 días",
+          reject: "Si incumple → Bloqueo de solicitud digital.",
+          message: ""
+        },
+        {
+          id: "b2b-3",
+          code: "Paso 3",
+          type: "decision",
+          actor: "SCORINT",
+          title: "Filtro de Riesgo IVE / Cumplimiento (PEP, CPE y Actividades Restringidas)",
+          desc: "SCORINT valida que el asociado no pertenezca a perfiles de mayor riesgo ni actividades económicas restringidas.",
+          conditions: [
+            "Asociado NO debe ser PEP ni CPE.",
+            "Fuentes de ingreso NO deben provenir de Ganadería, Forestales, Compra Venta de Inmuebles o Vehículos."
+          ],
+          limits: "Exclusión total PEP / CPE y actividades restringidas",
+          reject: "Si aplica restricción → Bloqueo digital y redirección a agencia.",
+          message: "Estimado asociado, no puede solicitar un préstamos digital, favor de acercarse a una agencia"
+        },
+        {
+          id: "b2b-4",
+          code: "Paso 4",
+          type: "validacion",
+          actor: "SCORINT",
+          title: "Identificación de Cuentas Elegibles y Titularidad Exclusiva",
+          desc: "SCORINT despliega únicamente cuentas activas donde el asociado es titular principal exclusivo.",
+          conditions: [
+            "Cuentas elegibles: (03) Certificado de Depósito a Plazo Fijo (CDP), (04) Cuenta Promesa y (10) Cuenta Jubilación.",
+            "Titularidad principal exclusiva (sin terceros; excluye cuentas compartidas sin autorización de Comité de Créditos, colectivas y de menores de edad)."
+          ],
+          limits: "Solo cuentas (03), (04) y (10) con titularidad exclusiva",
+          reject: "Si no posee cuentas elegibles → No permite continuar.",
+          message: ""
+        },
+        {
+          id: "b2b-5",
+          code: "Paso 5",
+          type: "calculo",
+          actor: "SCORINT",
+          title: "Cálculo de Cupo (Hasta 90%) y Tasa Activa en Banda",
+          desc: "SCORINT calcula el monto máximo pignorable en múltiplos de Q500.00 y la tasa activa automática.",
+          conditions: [
+            "Monto permitido: Q1,000.00 a Q500,000.00, topado al 90% del saldo pignorable.",
+            "Múltiplos de Q500.00 en Q500.00 redondeado al Q500.00 inmediato anterior.",
+            "Si cupo < Q1,000.00 inhabilita la cuenta. Muestra barra de progreso de cupo 90%.",
+            "Mantiene estructura fraccionada de la tasa pasiva."
+          ],
+          limits: "Cupo = min(Saldo * 0.90, Q500,000.00) | Tasa = min(max(Tasa Pasiva + 3.00%, 11.00%), 14.00%)",
+          reject: "Si cupo < Q1,000.00 → Inhabilita cuenta.",
+          message: ""
+        },
+        {
+          id: "b2b-6",
+          code: "Paso 6",
+          type: "proceso",
+          actor: "INTERCOP Digital (AP-AW)",
+          title: "Selección de Monto, Plazo Escalonado y Destino",
+          desc: "El Asociado configura monto, destino y plazo parametrizado en INTERCOP Digital (AP-AW).",
+          conditions: [
+            "Monto en múltiplos de Q500.00 en Q500.00 y destino del catálogo SCORINT.",
+            "Plazo hasta 60 meses (6, 12, 18, 24, 36, 48, 60): ≤ Q50,000.00 máx. 24m | ≤ Q100,000.00 máx. 48m | > Q100,000.00 máx. 60m.",
+            "Modalidad de cuota estándar: 'Creciente / Al Vencimiento' (pagos mensuales).",
+            "Garantía depositaria sin fiadores."
+          ],
+          limits: "Gastos/Descuentos: Q0.00 | Sin fiadores",
+          reject: "",
+          message: ""
+        },
+        {
+          id: "b2b-7",
+          code: "Paso 7",
+          type: "seguridad",
+          actor: "Seguridad / OTP y Notificaciones",
+          title: "Formalización: Reconocimiento de Deuda con Pignoración y Token OTP",
+          desc: "Lectura y aceptación de la minuta electrónica de 'Reconocimiento de Deuda Digital' con cláusula de pignoración.",
+          conditions: [
+            "Minuta electrónica basada en RDF con cláusula de pignoración.",
+            "Confirmación mediante Token OTP / 2FA."
+          ],
+          limits: "Validación Token OTP / 2FA obligatoria",
+          reject: "Si OTP falla → Operación cancelada sin pignoración.",
+          message: ""
+        },
+        {
+          id: "b2b-8",
+          code: "Paso 8",
+          type: "proceso",
+          actor: "SCORINT",
+          title: "Pignoración Automática del Saldo en SCORINT",
+          desc: "SCORINT aplica bloqueo/gravamen simultáneo sobre el saldo de cobertura de la cuenta garantía.",
+          conditions: [
+            "Bloqueo/gravamen simultáneo sobre el saldo de cobertura.",
+            "No impide renovaciones, incrementos ni retiros que no reduzcan cobertura del saldo insoluto.",
+            "Ventana emergente ante cualquier movimiento o intento de nuevo gravamen."
+          ],
+          limits: "Cobertura en línea en SCORINT",
+          reject: "",
+          message: "Cuenta pignorada por el préstamo 00-000000, ver estado"
+        },
+        {
+          id: "b2b-9",
+          code: "Paso 9",
+          type: "aprobacion",
+          actor: "SCORINT",
+          title: "Desembolso 100% Neto, Asignación y Reportería",
+          desc: "SCORINT acredita el 100% sin descuentos, asigna analista/agencia y registra la garantía.",
+          conditions: [
+            "Acreditación inmediata del 100% (Q0.00 descuentos) en cuenta destino.",
+            "Analista asignado: 'Digital AP' o 'Digital AW' según origen.",
+            "Agencia: Agencia donde se originó el ahorro / registro del asociado.",
+            "Registro de cuenta pignorada en Reporte Integral de Crédito de SCORINT y envío de contrato PDF al correo."
+          ],
+          limits: "Desembolso 100% neto",
+          reject: "",
+          message: ""
+        },
+        {
+          id: "b2b-10",
+          code: "Paso 10",
+          type: "post",
+          actor: "Seguridad / OTP y Notificaciones",
+          title: "Alertas Preventivas de Vencimiento (15 y 8 días)",
+          desc: "Notificaciones automáticas por Correo y Notificaciones Nativas de INTERCOP Digital (AP-AW).",
+          conditions: [
+            "Envío automático 15 días antes del vencimiento.",
+            "Envío automático 8 días antes del vencimiento."
+          ],
+          limits: "15 y 8 días previos al vencimiento",
+          reject: "",
+          message: "15 días: 'Estimado asociado, su préstamo vence el día 15/09/2026, evite pagar mora' | 8 días: 'Estimado asociado, le recordamos que su préstamo vence el día 15/09/2026, evite pagar mora'"
+        },
+        {
+          id: "b2b-11",
+          code: "Paso 11",
+          type: "post",
+          actor: "SCORINT",
+          title: "Cancelación Automática por Atraso y Desbloqueo de Garantía",
+          desc: "Control automático al cierre de mes por atraso y liberación inmediata al liquidar el saldo.",
+          conditions: [
+            "Al cierre de cada mes, si existe saldo atrasado, SCORINT debita automáticamente de la cuenta pignorada (capital, intereses y mora) sin declaración judicial.",
+            "Al quedar el saldo en Q0.00, SCORINT levanta inmediatamente la pignoración."
+          ],
+          limits: "Cierre de mes automático | Liberación inmediata en saldo Q0.00",
+          reject: "Si existe saldo atrasado al cierre de mes → Cancelación automática contra cuenta pignorada.",
+          message: "Estimado asociado, su crédito ha sido cancelado automáticamente contra la cuenta número 00-000000-00 en garantía"
+        }
+      ]
+    };
+
+    /* ==========================================================================
+       ESTADO Y PERSISTENCIA (CLAVE: intercop_flujogramas_v3_scorint)
+       ========================================================================== */
+    const STORAGE_KEY = "intercop_flujogramas_v3_scorint";
+    let flowsData = loadFlows();
+    let activeTab = "rapicredito";
+    let selectedIndex = 0;
+    let focusMode = false;
+    let actorFilter = "all";
+    let searchQuery = "";
+    let mermaidProduct = "rapicredito";
+
+    function loadFlows() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed.rapicredito) && Array.isArray(parsed.b2b)) {
+            return parsed;
+          }
+        }
+      } catch (e) {
+        console.error("Error leyendo localStorage:", e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_FLOWS));
+    }
+
+    function persistFlows() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(flowsData));
+      } catch (e) {
+        showToast("No se pudo guardar en almacenamiento local.", "error");
+      }
+    }
+
+    function getActorClass(actor) {
+      if (actor === "Asociado") return "actor-bg-1";
+      if (actor === "INTERCOP Digital (AP-AW)") return "actor-bg-2";
+      if (actor === "SCORINT") return "actor-bg-3";
+      return "actor-bg-4";
+    }
+
+    /* ==========================================================================
+       NAVEGACIÓN Y RENDERIZADO
+       ========================================================================== */
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+      document.getElementById("tab-" + tab).classList.add("active");
+
+      const flowView = document.getElementById("flowchartView");
+      const matrixView = document.getElementById("matrixView");
+
+      if (tab === "matriz") {
+        flowView.classList.add("hidden");
+        matrixView.classList.remove("hidden");
+      } else {
+        matrixView.classList.add("hidden");
+        flowView.classList.remove("hidden");
+        selectedIndex = 0;
+        focusMode = false;
+        actorFilter = "all";
+        searchQuery = "";
+        document.getElementById("searchInput").value = "";
+        updateActorFilterChips();
+        renderAll();
+      }
+    }
+
+    function renderAll() {
+      if (activeTab === "matriz") return;
+      renderMetaBanner();
+      renderParamsBar();
+      renderFlowchart();
+      renderInspector();
+      updateWalkthroughUI();
+    }
+
+    function renderMetaBanner() {
+      const meta = PRODUCT_META[activeTab];
+      document.getElementById("metaBanner").innerHTML = `
+        <strong>${escapeHTML(meta.title)}</strong>
+        <div class="meta-tags">${meta.tags.map(t => `<span class="meta-tag">${escapeHTML(t)}</span>`).join("")}</div>
+      `;
+    }
+
+    function renderParamsBar() {
+      const params = PRODUCT_PARAMS[activeTab] || [];
+      document.getElementById("paramsBar").innerHTML = params.map(p => `
+        <div class="param-card">
+          <div class="param-label">${escapeHTML(p.label)}</div>
+          <div class="param-value">${escapeHTML(p.value)}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderFlowchart() {
+      const container = document.getElementById("flowContainer");
+      const steps = flowsData[activeTab];
+      if (!steps || steps.length === 0) {
+        container.innerHTML = `<p style="color:var(--text-muted); padding:24px;">No hay pasos en este flujo. Usa "+ Agregar Paso".</p>`;
+        return;
+      }
+
+      if (selectedIndex >= steps.length) selectedIndex = steps.length - 1;
+      if (selectedIndex < 0) selectedIndex = 0;
+
+      const typeLabels = {
+        inicio: "Inicio",
+        validacion: "Validación",
+        decision: "Decisión",
+        calculo: "Cálculo",
+        proceso: "Proceso",
+        seguridad: "Seguridad / OTP",
+        aprobacion: "Aprobación / Desembolso",
+        post: "Post-Desembolso"
+      };
+
+      const q = searchQuery.trim().toLowerCase();
+      const visibleItems = steps
+        .map((step, idx) => ({ step, idx }))
+        .filter(({ step }) => {
+          const matchesActor = actorFilter === "all" || step.actor === actorFilter;
+          if (!matchesActor) return false;
+          if (!q) return true;
+          const haystack = [
+            step.code, step.title, step.actor, step.desc,
+            (step.conditions || []).join(" "), step.limits, step.reject, step.message
+          ].join(" ").toLowerCase();
+          return haystack.includes(q);
+        });
+
+      if (visibleItems.length === 0) {
+        container.innerHTML = `<p style="color:var(--text-muted); padding:24px;">No se encontraron pasos con los filtros actuales.</p>`;
+        return;
+      }
+
+      container.innerHTML = visibleItems.map(({ step, idx }, vPos) => {
+        const isSelected = idx === selectedIndex;
+        const isDimmed = focusMode && !isSelected;
+        const typeLabel = typeLabels[step.type] || "Proceso";
+
+        const conditionsHTML = (step.conditions && step.conditions.length > 0)
+          ? `<div class="node-conditions"><ul>${step.conditions.map(c => `<li>${escapeHTML(c)}</li>`).join("")}</ul></div>`
+          : "";
+
+        const limitsHTML = step.limits
+          ? `<div class="formula-box"><strong>Límites / Fórmulas:</strong> ${escapeHTML(step.limits)}</div>`
+          : "";
+
+        const rejectHTML = step.reject
+          ? `<div class="reject-box">✕ Rechazo / Alterna: ${escapeHTML(step.reject)}</div>`
+          : "";
+
+        const msgHTML = step.message
+          ? `<div class="system-msg-box"><strong>Mensaje Exacto del Sistema:</strong> ${escapeHTML(step.message)}</div>`
+          : "";
+
+        const connectorHTML = (vPos < visibleItems.length - 1)
+          ? `<div class="flow-connector"><div class="connector-line"></div><div class="connector-arrow"></div></div>`
+          : "";
+
+        return `
+          <div class="flow-node node-type-${step.type} ${isSelected ? "selected" : ""} ${isDimmed ? "dimmed" : ""}"
+               id="node-${idx}" onclick="selectStep(${idx})">
+            <div class="node-header">
+              <div class="node-meta-left">
+                <span class="step-badge">${escapeHTML(step.code)}</span>
+                <span class="type-badge ${step.type}">${typeLabel}</span>
+                <span class="actor-tag ${getActorClass(step.actor)}">${escapeHTML(step.actor)}</span>
+              </div>
+            </div>
+            <div class="node-title">
+              ${step.type === "decision" ? `<span class="diamond-icon"><span>?</span></span>` : ""}
+              <span>${escapeHTML(step.title)}</span>
+            </div>
+            ${step.desc ? `<div class="node-desc">${escapeHTML(step.desc)}</div>` : ""}
+            ${conditionsHTML}
+            ${limitsHTML}
+            ${rejectHTML}
+            ${msgHTML}
+          </div>
+          ${connectorHTML}
+        `;
+      }).join("");
+    }
+
+    function renderInspector() {
+      const step = flowsData[activeTab][selectedIndex];
+      if (!step) return;
+
+      document.getElementById("editorStepBadge").textContent = step.code;
+      document.getElementById("editCode").value = step.code || "";
+      document.getElementById("editType").value = step.type || "proceso";
+      document.getElementById("editTitle").value = step.title || "";
+      document.getElementById("editActor").value = step.actor || "SCORINT";
+      document.getElementById("editDesc").value = step.desc || "";
+      document.getElementById("editConditions").value = (step.conditions || []).join("\n");
+      document.getElementById("editLimits").value = step.limits || "";
+      document.getElementById("editReject").value = step.reject || "";
+      document.getElementById("editMessage").value = step.message || "";
+    }
+
+    function updateWalkthroughUI() {
+      const total = flowsData[activeTab].length;
+      document.getElementById("stepIndicator").textContent = `Paso ${selectedIndex + 1} de ${total}`;
+      document.getElementById("btnToggleFocus").textContent = focusMode ? "Ver Todos" : "Enfocar Activo";
+    }
+
+    /* ==========================================================================
+       FILTROS, BÚSQUEDA Y RECORRIDO PASO A PASO
+       ========================================================================== */
+    function setActorFilter(actor) {
+      actorFilter = actor;
+      updateActorFilterChips();
+      renderFlowchart();
+    }
+
+    function updateActorFilterChips() {
+      document.querySelectorAll("#actorFilters .filter-chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.actor === actorFilter);
+      });
+    }
+
+    function handleSearch(val) {
+      searchQuery = val;
+      renderFlowchart();
+    }
+
+    function clearFilters() {
+      actorFilter = "all";
+      searchQuery = "";
+      document.getElementById("searchInput").value = "";
+      updateActorFilterChips();
+      renderFlowchart();
+    }
+
+    function selectStep(idx, shouldScroll = false) {
+      selectedIndex = idx;
+      renderFlowchart();
+      renderInspector();
+      updateWalkthroughUI();
+      if (shouldScroll) {
+        const el = document.getElementById("node-" + idx);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    function prevStep() {
+      const total = flowsData[activeTab].length;
+      if (total === 0) return;
+      focusMode = true;
+      selectedIndex = (selectedIndex - 1 + total) % total;
+      selectStep(selectedIndex, true);
+    }
+
+    function nextStep() {
+      const total = flowsData[activeTab].length;
+      if (total === 0) return;
+      focusMode = true;
+      selectedIndex = (selectedIndex + 1) % total;
+      selectStep(selectedIndex, true);
+    }
+
+    function toggleFocusMode() {
+      focusMode = !focusMode;
+      renderFlowchart();
+      updateWalkthroughUI();
+    }
+
+    /* ==========================================================================
+       EDICIÓN DE NODOS (GUARDAR, MOVER, AGREGAR, ELIMINAR)
+       ========================================================================== */
+    function saveNodeEdits(event) {
+      event.preventDefault();
+      const step = flowsData[activeTab][selectedIndex];
+      if (!step) return;
+
+      step.code = document.getElementById("editCode").value.trim() || `Paso ${selectedIndex + 1}`;
+      step.type = document.getElementById("editType").value;
+      step.title = document.getElementById("editTitle").value.trim();
+      step.actor = document.getElementById("editActor").value;
+      step.desc = document.getElementById("editDesc").value.trim();
+      step.conditions = document.getElementById("editConditions").value
+        .split("\n")
+        .map(s => s.trim())
+        .filter(Boolean);
+      step.limits = document.getElementById("editLimits").value.trim();
+      step.reject = document.getElementById("editReject").value.trim();
+      step.message = document.getElementById("editMessage").value.trim();
+
+      persistFlows();
+      renderAll();
+      showToast("Paso actualizado y guardado.", "success");
+    }
+
+    function moveStep(direction) {
+      const steps = flowsData[activeTab];
+      const targetIdx = selectedIndex + direction;
+      if (targetIdx < 0 || targetIdx >= steps.length) return;
+
+      const temp = steps[selectedIndex];
+      steps[selectedIndex] = steps[targetIdx];
+      steps[targetIdx] = temp;
+      selectedIndex = targetIdx;
+
+      persistFlows();
+      renderAll();
+      selectStep(selectedIndex, true);
+      showToast("Orden actualizado.", "success");
+    }
+
+    function addNewStep() {
+      const steps = flowsData[activeTab];
+      const newStep = {
+        id: "custom-" + Date.now(),
+        code: `Paso ${steps.length + 1}`,
+        type: "proceso",
+        actor: "SCORINT",
+        title: "Nuevo Paso Personalizado",
+        desc: "Describe la operación en SCORINT o INTERCOP Digital (AP-AW).",
+        conditions: ["Condición editable."],
+        limits: "",
+        reject: "",
+        message: ""
+      };
+      steps.splice(selectedIndex + 1, 0, newStep);
+      selectedIndex = selectedIndex + 1;
+      persistFlows();
+      renderAll();
+      selectStep(selectedIndex, true);
+      showToast("Nuevo paso agregado.", "success");
+    }
+
+    function confirmDeleteStep() {
+      const steps = flowsData[activeTab];
+      if (steps.length <= 1) {
+        showToast("El flujo debe contener al menos un paso.", "error");
+        return;
+      }
+      openConfirmModal(
+        "Eliminar Paso",
+        `¿Deseas eliminar "${steps[selectedIndex].code}: ${steps[selectedIndex].title}"?`,
+        () => {
+          steps.splice(selectedIndex, 1);
+          if (selectedIndex >= steps.length) selectedIndex = steps.length - 1;
+          persistFlows();
+          renderAll();
+          showToast("Paso eliminado.", "success");
+        }
+      );
+    }
+
+    function confirmRestore() {
+      openConfirmModal(
+        "Restaurar Original",
+        "Se restaurarán ambos flujogramas a la versión oficial de las Historias de Usuario. ¿Deseas continuar?",
+        () => {
+          flowsData = JSON.parse(JSON.stringify(DEFAULT_FLOWS));
+          selectedIndex = 0;
+          persistFlows();
+          renderAll();
+          showToast("Flujos originales restaurados.", "success");
+        }
+      );
+    }
+
+    /* ==========================================================================
+       GENERADOR MERMAID PARA LUCIDCHART (DINÁMICO CON SELECTOR DE PRODUCTO)
+       ========================================================================== */
+    function generateMermaidCode(productKey) {
+      const steps = flowsData[productKey] || [];
+      const headerTitle = productKey === "rapicredito"
+        ? "Rapicredito Digital (HU-RAP-CRE-D001-AP-AW) - INTERCOP Digital (AP-AW)"
+        : "Back to Back Digital (HU-CRE-B2B-D002-AP-AW) - INTERCOP Digital (AP-AW)";
+
+      const lines = [
+        `%% Cooperativa INTERCOP, R.L. - ${headerTitle}`,
+        `flowchart TD`
+      ];
+
+      steps.forEach((s, i) => {
+        const nodeId = `N${i + 1}`;
+        const safeTitle = `${s.code}: ${s.title}`.replace(/"/g, "'");
+        const safeActor = (s.actor || "").replace(/"/g, "'");
+        const label = `"${safeTitle}<br/>[${safeActor}]"`;
+
+        if (s.type === "inicio" || s.type === "aprobacion") {
+          lines.push(`  ${nodeId}([${label}])`);
+        } else if (s.type === "decision" || s.type === "validacion") {
+          lines.push(`  ${nodeId}{${label}}`);
+        } else {
+          lines.push(`  ${nodeId}[${label}]`);
+        }
+
+        if (i < steps.length - 1) {
+          const nextId = `N${i + 2}`;
+          if (s.reject) {
+            const rejId = `R${i + 1}`;
+            const safeRej = s.reject.replace(/"/g, "'");
+            lines.push(`  ${nodeId} -->|SI / Continua| ${nextId}`);
+            lines.push(`  ${nodeId} -->|NO / Rechazo| ${rejId}["${safeRej}"]`);
+            lines.push(`  style ${rejId} fill:#FEF2F2,stroke:#EF4444,color:#991B1B`);
+          } else {
+            lines.push(`  ${nodeId} --> ${nextId}`);
+          }
+        }
+      });
+
+      lines.push(`  %% Estilos institucionales INTERCOP`);
+      steps.forEach((s, i) => {
+        const nodeId = `N${i + 1}`;
+        if (s.type === "inicio") lines.push(`  style ${nodeId} fill:#F0F9FF,stroke:#00A8E8,color:#0B2545`);
+        else if (s.type === "validacion" || s.type === "decision") lines.push(`  style ${nodeId} fill:#FFFBEB,stroke:#F59E0B,color:#92400E`);
+        else if (s.type === "seguridad" || s.type === "post") lines.push(`  style ${nodeId} fill:#F5F3FF,stroke:#7C3AED,color:#5B21B6`);
+        else if (s.type === "aprobacion") lines.push(`  style ${nodeId} fill:#ECFDF5,stroke:#10B981,color:#065F46`);
+        else lines.push(`  style ${nodeId} fill:#FFFFFF,stroke:#133C68,color:#0F172A`);
+      });
+
+      return lines.join("\n");
+    }
+
+    function openMermaidModal() {
+      mermaidProduct = activeTab === "b2b" ? "b2b" : "rapicredito";
+      switchMermaidProduct(mermaidProduct);
+      document.getElementById("mermaidModal").classList.add("open");
+    }
+
+    function switchMermaidProduct(productKey) {
+      mermaidProduct = productKey;
+      document.getElementById("btnMermaidRapi").className = productKey === "rapicredito" ? "btn btn-sm btn-navy" : "btn btn-sm btn-outline";
+      document.getElementById("btnMermaidB2B").className = productKey === "b2b" ? "btn btn-sm btn-navy" : "btn btn-sm btn-outline";
+      document.getElementById("mermaidOutput").value = generateMermaidCode(productKey);
+    }
+
+    function copyMermaidCode() {
+      const textarea = document.getElementById("mermaidOutput");
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      try {
+        document.execCommand("copy");
+        showToast("Código Mermaid copiado al portapapeles.", "success");
+      } catch (e) {
+        showToast("Copia el código manualmente (Ctrl+C).", "error");
+      }
+    }
+
+    function downloadMermaidFile() {
+      const code = document.getElementById("mermaidOutput").value;
+      const blob = new Blob([code], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `INTERCOP_${mermaidProduct}_Lucidchart.mmd`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Archivo .mmd descargado.", "success");
+    }
+
+    /* ==========================================================================
+       EXPORTAR / IMPORTAR JSON
+       ========================================================================== */
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(flowsData, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "INTERCOP_Flujogramas_Creditos_Digitales.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Configuración JSON exportada.", "success");
+    }
+
+    function triggerImportJSON() {
+      document.getElementById("jsonFileInput").click();
+    }
+
+    function handleImportJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && Array.isArray(parsed.rapicredito) && Array.isArray(parsed.b2b)) {
+            flowsData = parsed;
+            selectedIndex = 0;
+            persistFlows();
+            renderAll();
+            showToast("JSON importado correctamente.", "success");
+          } else {
+            showToast("Formato JSON inválido.", "error");
+          }
+        } catch (err) {
+          showToast("Error al leer el archivo JSON.", "error");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    /* ==========================================================================
+       UTILIDADES: MODALES, TOASTS Y ESCAPE HTML
+       ========================================================================== */
+    let confirmCallback = null;
+
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById("confirmTitle").textContent = title;
+      document.getElementById("confirmMessage").textContent = message;
+      confirmCallback = onConfirm;
+      document.getElementById("confirmBtnAction").onclick = () => {
+        closeModal("confirmModal");
+        if (confirmCallback) confirmCallback();
+      };
+      document.getElementById("confirmModal").classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function showToast(msg, type = "info") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      toast.className = `toast ${type}`;
+      toast.textContent = msg;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 3200);
+    }
+
+    function escapeHTML(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderAll();
+    });
+  </script>
+</body>
+</html>
