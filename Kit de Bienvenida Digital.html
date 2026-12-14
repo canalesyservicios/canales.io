@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kit de Bienvenida Oficial — INTERCOP, R.L.</title>
+    <style>
+        :root {
+            --navy: #002D59;
+            --navy-dark: #001B36;
+            --navy-surface: #0A3D73;
+            --capri: #00AEEA;
+            --capri-light: #E0F4FC;
+            --yellow: #FFC700;
+            --border: #BCE2F7;
+            --text-dark: #0F172A;
+            --text-muted: #64748B;
+            --success: #10B981;
+            --shadow-sm: 0 2px 8px rgba(0, 45, 89, 0.06);
+            --shadow-md: 0 8px 24px rgba(0, 45, 89, 0.12);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background: #F1F5F9; color: var(--text-dark); padding: 30px 20px; }
+        .admin-container { max-width: 980px; margin: 0 auto; }
+        .admin-header-banner { background: linear-gradient(135deg, var(--navy) 0%, var(--capri) 100%); color: #FFF; border-radius: 20px; padding: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; box-shadow: var(--shadow-md); }
+        .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 20px; }
+        .admin-card { background: #FFF; border-radius: 16px; padding: 18px; border: 1px solid #E2E8F0; box-shadow: var(--shadow-sm); }
+        .admin-card-title { font-size: 0.88rem; font-weight: 900; color: var(--navy); border-bottom: 2px solid var(--capri-light); padding-bottom: 8px; margin-bottom: 12px; }
+        .kv-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed #E2E8F0; font-size: 0.8rem; gap: 10px; }
+        .kv-row:last-child { border-bottom: none; }
+        .kv-key { color: var(--text-muted); font-weight: 700; }
+        .kv-val { color: var(--navy); font-weight: 800; text-align: right; }
+        .btn-action-yellow { background: var(--yellow); color: var(--navy); border: none; border-radius: 12px; padding: 10px 18px; font-weight: 900; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+        .btn-action-capri { background: var(--capri); color: #FFF; border: none; border-radius: 12px; padding: 10px 18px; font-weight: 900; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+        .btn-action-primary { background: var(--navy); color: #FFF; border: none; border-radius: 12px; padding: 10px 18px; font-weight: 900; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        
+                <div class="admin-header-banner" style="background: linear-gradient(135deg, #002D59 0%, #0A3D73 55%, #00AEEA 100%); border-bottom: 5px solid #FFC700;">
+                    <div>
+                        <div style="display:inline-block; background:#FFC700; color:#002D59; font-size:0.7rem; font-weight:900; padding:3px 10px; border-radius:999px; margin-bottom:6px;">
+                            🏛️ 36 AÑOS EN EL MERCADO FINANCIERO COOPERATIVO • +170,000 ASOCIADOS
+                        </div>
+                        <h1 style="font-size:1.6rem; font-weight:900; margin:4px 0;">¡Victor, Bienvenido a INTERCOP!</h1>
+                        <div style="font-size:0.84rem; color:#E0F4FC;">Kit de Bienvenida Oficial • INTERCOP Digital • Emitido: 14/12/2026, 4:25:31 p. m.</div>
+                        <div style="margin-top:8px; display:inline-flex; align-items:center; gap:6px; background:rgba(16,185,129,0.22); border:1px solid #10B981; color:#FFFFFF; padding:4px 12px; border-radius:999px; font-size:0.74rem; font-weight:800;">✉️ Copia enviada automáticamente a: sucorreo@intercop.gt</div>
+                    </div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button class="btn-action-yellow" style="width:auto; padding:10px 16px; min-height:40px; font-size:0.78rem;" onclick="downloadWelcomeKitHTML()">📥 Descargar mi Kit de Bienvenida</button>
+                        <button class="btn-action-primary" style="width:auto; padding:10px 16px; min-height:40px; font-size:0.78rem; background:#001B36; margin-top:0;" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+                        
+                    </div>
+                </div>
+
+                <div class="admin-card" style="margin-bottom:20px; border-left:5px solid var(--capri); background:linear-gradient(90deg, #FFFFFF 0%, #F0F9FD 100%);">
+                    <div class="admin-card-title">🤝 ¡Le estábamos esperando! Ahora forma parte de INTERCOP, R.L.</div>
+                    <p style="font-size:0.86rem; line-height:1.6; color:var(--text-dark);">
+                        Estimado(a) asociado(a) <b>VICTOR MANUEL CHIROY GUARCAX</b>,<br><br>
+                        Hoy se une a los <b>más de 170 mil asociados en todo el país</b> respaldados por <b>36 años de solidez y trayectoria</b> en el mercado financiero cooperativo de Guatemala. En <b>INTERCOP</b> no es un cliente: es asociado de la Cooperativa, con voz y voto según los estatutos.
+                    </p>
+                </div>
+
+                <div class="admin-grid">
+                    <div class="admin-card">
+                        <div class="admin-card-title">🏛️ Conozca sus cuentas y cómo activarlas</div>
+                        <div class="kv-row"><span class="kv-key">Asociado titular:</span><span class="kv-val">VICTOR MANUEL CHIROY GUARCAX</span></div>
+                        <div class="kv-row"><span class="kv-key">Número de asociado:</span><span class="kv-val" style="color:var(--capri); font-size:0.95rem;">44-000001</span></div>
+                        <div class="kv-row"><span class="kv-key">Usuario INTERCOP Digital (CUI):</span><span class="kv-val">3108 19849 0701</span></div>
+                        <div class="kv-row"><span class="kv-key">Cuenta aportación (01):</span><span class="kv-val">44-000001-01 (Apertura Q 100.00)</span></div>
+                        <div class="kv-row"><span class="kv-key">Cuenta corriente (05):</span><span class="kv-val">44-002710-05 (Apertura Q 25.00)</span></div>
+                        <div class="kv-row"><span class="kv-key">Agencia adscrita:</span><span class="kv-val">00 INTERCOP DIGITAL</span></div>
+                        <div class="kv-row"><span class="kv-key">Persona de confianza:</span><span class="kv-val">Por definir (N/A)</span></div>
+                    </div>
+
+                    <div class="admin-card">
+                        <div class="admin-card-title">🌟 ¿Qué significa ser asociado de INTERCOP?</div>
+                        <div style="font-size:0.8rem; line-height:1.68; color:var(--navy);">
+                            ✓ Sin cobro de manejo de cuenta ni membresías.<br>
+                            ✓ Altos rendimientos en sus cuentas de ahorro e inversión.<br>
+                            ✓ Préstamos con tasas justas, trámites ágiles y ahora 100% Digital.<br>
+                            ✓ Atención cercana en <b>más de 44 agencias en todo el país</b> y en <b>INTERCOP Digital</b> desde cualquier parte.<br>
+                            ✓ Y otros beneficios exclusivos que solo INTERCOP le puede dar.
+                        </div>
+                    </div>
+
+                    <div class="admin-card" style="grid-column: 1 / -1;">
+                        <div class="admin-card-title">💳 Opciones para activar sus cuentas (Total apertura: Q 125.00)</div>
+                        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+                            <div style="padding:12px; background:#F0F9FD; border:1px solid #BCE2F7; border-radius:12px; font-size:0.78rem; color:var(--navy);">
+                                <b>1. Desde otros bancos (ACH)</b><br>
+                                Seleccione <b>Banco INV</b>, tipo <b>Cuenta de ahorro</b> e ingrese el código obligatorio <b>150001</b> seguido de su cuenta:<br>
+                                <div style="display:flex; align-items:center; justify-content:space-between; margin-top:6px; background:#FFF; padding:5px 8px; border-radius:8px; border:1px solid #BCE2F7;">
+                                    <span style="font-family:monospace; font-weight:900; font-size:0.86rem; color:var(--navy);">1500014400271005</span>
+                                    <button type="button" style="background:var(--capri); color:#FFF; border:none; border-radius:6px; padding:3px 8px; font-size:0.68rem; font-weight:800; cursor:pointer;" onclick="copiarCuentaACH()">Copiar</button>
+                                </div>
+                            </div>
+                            <div style="padding:12px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; font-size:0.78rem; color:var(--navy);">
+                                <b>2. Con tarjeta de débito</b><br>
+                                Realice el débito directo por <b>Q 125.00</b> desde la sección <i>Opciones para activar mis cuentas</i> en INTERCOP Digital con tarjeta Visa o Mastercard.
+                            </div>
+                            <div style="padding:12px; background:#F0F9FD; border:1px solid #BCE2F7; border-radius:12px; font-size:0.78rem; color:var(--navy);">
+                                <b>3. Solicitar a un amigo de INTERCOP</b><br>
+                                Envíe una solicitud de activación por Q 125.00 (Q 100.00 aportación + Q 25.00 ahorro) indicando el número de cuenta o celular de un asociado activo.
+                            </div>
+                            <div style="padding:12px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; font-size:0.78rem; color:var(--navy);">
+                                <b>4. Puntos Akí Sí y agencias</b><br>
+                                Deposite en efectivo en Super 24, Despensa Familiar o cualquiera de nuestras <b>más de 44 agencias</b> indicando su cuenta <b>44-002710-05</b>.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-card" style="background:linear-gradient(135deg, #002D59 0%, #0A3D73 100%); color:#FFFFFF; border:2px solid #FFC700;">
+                        <div class="admin-card-title" style="color:#FFC700; border-bottom-color:rgba(255,199,0,0.35);">🎉 Promoción exclusiva: ¡Viva la INTERFIESTA de INTERCOP!</div>
+                        <p style="font-size:0.8rem; line-height:1.55; color:#E0F4FC; margin-bottom:10px;">
+                            Al activar sus cuentas, incrementar sus ahorros, realizar sus operaciones en <b>INTERCOP Digital</b> o mantener al día sus productos financieros, participa automáticamente en los grandes sorteos y premios de <b>INTERFIESTA</b>: vehículos, motocicletas, electrodomésticos y premios en efectivo para nuestros asociados.
+                        </p>
+                        <a href="https://www.intercop.gt/" target="_blank" rel="noopener noreferrer" class="btn-action-yellow" style="min-height:38px; font-size:0.78rem;">🎁 Conozca las bases de INTERFIESTA en intercop.gt</a>
+                    </div>
+
+                    <div class="admin-card" style="border-top:4px solid var(--capri);">
+                        <div class="admin-card-title">📍 Cobertura nacional (+44 agencias) y 36 años de historia</div>
+                        <p style="font-size:0.78rem; line-height:1.5; color:var(--navy); margin-bottom:8px;">
+                            Con <b>36 años de trayectoria</b> en el sector financiero cooperativo guatemalteco, contamos con <b>más de 44 agencias</b> en Sololá, Chimaltenango, Quiché, Quetzaltenango, Sacatepéquez, Guatemala y puntos estratégicos en todo el país.
+                        </p>
+                        <div style="font-size:0.73rem; color:var(--text-muted); margin-bottom:10px; line-height:1.4;">
+                            <b>Regiones con cobertura:</b> Central Sololá, Tecpán, Comalapa, Panajachel, Chimaltenango, Patzún, Quiché, Chichicastenango, Quetzaltenango, San Lucas, Zona 4, Metronorte, Periroosevelt, Nebaj, Joyabaj, Santiago Atitlán y Agencia Digital.
+                        </div>
+                        <a href="https://www.intercop.gt/" target="_blank" rel="noopener noreferrer" class="btn-action-capri" style="min-height:38px; font-size:0.76rem;">🗺️ Ver directorio completo de agencias en intercop.gt</a>
+                    </div>
+
+                    <div class="admin-card" style="grid-column: 1 / -1; background:#F8FAFC;">
+                        <div class="admin-card-title">🤝 Nuestros aliados estratégicos y redes de servicio</div>
+                        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px;">
+                            <div style="background:#FFF; border:1px solid #BCE2F7; border-radius:10px; padding:10px; text-align:center;">
+                                <div style="font-size:1.3rem;">🏧</div>
+                                <div style="font-size:0.78rem; font-weight:900; color:var(--navy);">Red de Cajeros 5B</div>
+                                <div style="font-size:0.68rem; color:var(--text-muted);">Retiros y consultas a nivel nacional</div>
+                            </div>
+                            <div style="background:#FFF; border:1px solid #BCE2F7; border-radius:10px; padding:10px; text-align:center;">
+                                <div style="font-size:1.3rem;">🏦</div>
+                                <div style="font-size:0.78rem; font-weight:900; color:var(--navy);">Transferencias ACH / INV</div>
+                                <div style="font-size:0.68rem; color:var(--text-muted);">Operaciones interbancarias inmediatas</div>
+                            </div>
+                            <div style="background:#FFF; border:1px solid #BCE2F7; border-radius:10px; padding:10px; text-align:center;">
+                                <div style="font-size:1.3rem;">💸</div>
+                                <div style="font-size:0.78rem; font-weight:900; color:var(--navy);">Remesas Familiares</div>
+                                <div style="font-size:0.68rem; color:var(--text-muted);">Western Union, Vigo, Ria, MoneyGram, Intermex</div>
+                            </div>
+                            <div style="background:#FFF; border:1px solid #BCE2F7; border-radius:10px; padding:10px; text-align:center;">
+                                <div style="font-size:1.3rem;">🛡️</div>
+                                <div style="font-size:0.78rem; font-weight:900; color:var(--navy);">Seguros y Respaldo</div>
+                                <div style="font-size:0.68rem; color:var(--text-muted);">Protección solidaria y pólizas para asociados</div>
+                            </div>
+                            <div style="background:#FFF; border:1px solid #BCE2F7; border-radius:10px; padding:10px; text-align:center;">
+                                <div style="font-size:1.3rem;">🛒</div>
+                                <div style="font-size:0.78rem; font-weight:900; color:var(--navy);">Puntos Akí Sí y Super 24</div>
+                                <div style="font-size:0.68rem; color:var(--text-muted);">Depósitos y pagos cerca de usted</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-card" style="grid-column: 1 / -1; border-left:5px solid var(--navy); background:linear-gradient(90deg, #FFFFFF 0%, #F0F9FD 100%);">
+                        <div class="admin-card-title">🛡️ Consejos de seguridad digital</div>
+                        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:10px; font-size:0.79rem; line-height:1.5; color:var(--navy);">
+                            <div style="background:#FFFFFF; border:1px solid #BCE2F7; border-radius:10px; padding:10px;">
+                                <b>1.</b> INTERCOP nunca le solicitará su contraseña ni tokens por llamada o WhatsApp.
+                            </div>
+                            <div style="background:#FFFFFF; border:1px solid #BCE2F7; border-radius:10px; padding:10px;">
+                                <b>2.</b> Nunca comparta sus credenciales de acceso, PIN o códigos temporales con nadie.
+                            </div>
+                            <div style="background:#FFFFFF; border:1px solid #BCE2F7; border-radius:10px; padding:10px;">
+                                <b>3.</b> No vincule la biometría (huella y rostro) de terceros en su dispositivo.
+                            </div>
+                            <div style="background:#FFFFFF; border:1px solid #BCE2F7; border-radius:10px; padding:10px;">
+                                <b>4.</b> Cualquier anomalía que identifique debe reportarla de inmediato en los canales autorizados de INTERCOP.
+                            </div>
+                            <div style="background:#FFFFFF; border:1px solid #BCE2F7; border-radius:10px; padding:10px;">
+                                <b>5.</b> INTERCOP Digital no realiza operaciones de forma automática sin su autorización.
+                            </div>
+                            <div style="background:#FFFFFF; border:1px solid #BCE2F7; border-radius:10px; padding:10px;">
+                                <b>6.</b> Verifique siempre que accede desde la aplicación oficial o el enlace seguro (<a href="https://digital.intercop.gt/login" target="_blank" rel="noopener noreferrer" style="color:var(--capri); text-decoration:underline;">https://digital.intercop.gt/login</a>) y desconfíe de enlaces sospechosos recibidos por SMS, correo o redes sociales.
+                            </div>
+                            <div style="background:#FFFFFF; border:1px solid #BCE2F7; border-radius:10px; padding:10px;">
+                                <b>7.</b> Evite realizar transacciones o ingresar a su cuenta conectado a redes Wi-Fi públicas o no seguras.
+                            </div>
+                            <div style="background:#FFFFFF; border:1px solid #BCE2F7; border-radius:10px; padding:10px;">
+                                <b>8.</b> Mantenga actualizado el sistema operativo de su teléfono y la aplicación INTERCOP Digital, y proteja su dispositivo con bloqueo de pantalla.
+                            </div>
+                            <div style="background:#FFFFFF; border:1px solid #BCE2F7; border-radius:10px; padding:10px;">
+                                <b>9.</b> Revise periódicamente sus movimientos y notificaciones para confirmar que reconoce todas las operaciones realizadas.
+                            </div>
+                            <div style="background:#FFFFFF; border:1px solid #BCE2F7; border-radius:10px; padding:10px;">
+                                <b>10.</b> Cierre siempre su sesión al finalizar sus consultas o transacciones, especialmente si utiliza un navegador web.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-card" style="grid-column: 1 / -1; border-left:5px solid #FFC700;">
+                        <div class="admin-card-title">📞 Canales oficiales de contacto y atención al asociado</div>
+                        <div class="kv-row"><span class="kv-key">PBX central:</span><span class="kv-val">(+502) 7964 3030</span></div>
+                        <div class="kv-row"><span class="kv-key">WhatsApp oficial de asistencia:</span><span class="kv-val">(+502) 7964 3030 • Atención personalizada</span></div>
+                        <div class="kv-row"><span class="kv-key">Correo electrónico:</span><span class="kv-val">info@intercop.gt / servicioalasociado@intercop.gt</span></div>
+                        <div class="kv-row"><span class="kv-key">Facebook y redes oficiales:</span><span class="kv-val">Cooperativa INTERCOP R.L. (@intercopgt)</span></div>
+                        <div class="kv-row"><span class="kv-key">Sitio web y portal digital:</span><span class="kv-val"><a href="https://www.intercop.gt/" target="_blank" rel="noopener noreferrer" style="color:var(--capri); text-decoration:underline;">https://www.intercop.gt/</a> • https://digital.intercop.gt/login</span></div>
+                    </div>
+                </div>
+            
+    </div>
+</body>
+</html>
